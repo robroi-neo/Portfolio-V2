@@ -4,12 +4,12 @@ import ProjectModal from './ProjectModal.jsx'
 import ProjectPreview from './ProjectPreview.jsx'
 
 /**
- * Project cards held like a hand of playing cards. Hovering a card pulls it
- * up out of the hand; clicking it opens it in ProjectModal. On phones the cards stack in a column.
+ * Project cards laid out staggered, two to a row (positions are all in CSS).
+ * Hovering a card lifts it; clicking it opens it in ProjectModal. On phones
+ * the cards stack in a column.
  */
 export default function ProjectFan({ projects }) {
   const [selected, setSelected] = useState(null)
-  const middle = (projects.length - 1) / 2
 
   // Search results can open a project too (see search/openResult.js).
   useEffect(() => {
@@ -23,17 +23,13 @@ export default function ProjectFan({ projects }) {
 
   return (
     <div className="fan breakout dot-grid">
-      <ul className="fan__list" role="list" style={{ '--count': projects.length }}>
-        {projects.map((project, i) => {
-          // Distance from the middle card: -1.5, -0.5, 0.5, 1.5 for four cards.
-          // CSS uses it to place, tilt, and drop each card.
-          const offset = i - middle
+      <ul className="fan__list" role="list">
+        {projects.map((project) => {
           return (
             <li
               key={project.id}
               // is-selected keeps the opened card raised behind its popup.
               className={`fan__item allow-motion${selected?.id === project.id ? ' is-selected' : ''}`}
-              style={{ '--offset': offset, '--drop': Math.abs(offset) }}
             >
               <button
                 type="button"

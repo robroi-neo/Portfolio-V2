@@ -1,40 +1,44 @@
-/* Project fan — held like a hand of playing cards (design.md §2).
-   The hand stays still; hovering a card pulls it up out of the hand. */
+/* Project cards, staggered (design.md §2): two columns, every other row
+   nudged right and the right-hand column set a little lower. No overlaps.
+   Hovering pulls a card up. */
 
 .fan {
-  --card-w: 280px;
-  /* Horizontal distance between cards. Shrinks on narrower screens so the
-     hand stays compact in the middle just before it becomes a column. */
-  --gap: clamp(80px, 11vw, 140px);
-  --tilt: 6deg; /* rotation per step from the middle */
-  --arc: 9px; /* outer cards sit lower, so the hand curves like it's held */
-  --lift: 56px; /* how far a hovered card rises */
-  padding-block: 64px 30px; /* room above for the raised card */
+  --lift: 16px; /* how far a hovered card rises */
+  --stagger: clamp(24px, 7vw, 96px); /* sideways shift between rows */
+  --step: clamp(16px, 3vw, 40px); /* the right-hand column sits this much lower */
+  /* the stagger shifts rows sideways, so keep that much extra room
+     (on .fan, not the list: the list's padding is reset in base.css) */
+  padding: 56px calc(var(--gutter) + var(--stagger)) 72px;
   overflow-x: clip;
 }
 
 .fan__list {
-  position: relative;
-  width: min(100%, calc(var(--card-w) + (var(--count) - 1) * var(--gap) + 48px));
-  height: 320px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: clamp(40px, 6vw, 64px) clamp(40px, 12vw, 160px);
 }
 
-/* Each card's place in the hand. Rotating around a point below the card
-   (transform-origin) makes the cards splay from the "palm" like real ones.
-   The item itself never moves, so its hover area stays put while the card
+/* The item never moves on hover, so its hover area stays put while the card
    inside rises — no flicker when the card slides out from under the cursor. */
 .fan__item {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--card-w);
-  transform: translate(-50%, -50%) translateX(calc(var(--offset) * var(--gap)))
-    translateY(calc(var(--drop) * var(--drop) * var(--arc)))
-    rotate(calc(var(--offset) * var(--tilt)));
-  transform-origin: 50% 140%;
+  --x: calc(var(--stagger) * -1);
+  --y: 0px;
+  position: relative;
+  min-width: 0; /* let long titles and tags shrink with the column */
+  transform: translate(var(--x), var(--y));
   /* Drop behind the neighbours only once the card has settled back. */
   transition: z-index 0s 0.45s;
+}
+
+/* Rows alternate: 1st row left, 2nd row right, 3rd left… (2 cards a row). */
+.fan__item:nth-child(4n + 3),
+.fan__item:nth-child(4n + 4) {
+  --x: var(--stagger);
+}
+
+.fan__item:nth-child(even) {
+  --y: var(--step);
 }
 
 /* The hovered/focused card comes to the front straight away… */
@@ -45,23 +49,23 @@
   transition: z-index 0s;
 }
 
-/* …and rises along its own tilt, like pulling a card up out of the hand.
+/* …and rises a little.
    The opened card stays up behind its popup and settles once it closes. */
 .fan__item:has(:focus-visible) .fan__card,
 .fan__item.is-selected .fan__card {
-  transform: translateY(calc(var(--lift) * -1)) scale(1.04);
+  transform: translateY(calc(var(--lift) * -1)) scale(1.03);
   box-shadow:
-    var(--shadow-card),
-    0 28px 56px rgb(0 0 0 / 0.18);
+    0 4px 10px rgb(0 0 0 / 0.12),
+    0 30px 60px rgb(0 0 0 / 0.3);
   transition-duration: 0.35s;
 }
 
 @media (hover: hover) {
   .fan__item:hover .fan__card {
-    transform: translateY(calc(var(--lift) * -1)) scale(1.04);
+    transform: translateY(calc(var(--lift) * -1)) scale(1.03);
     box-shadow:
-      var(--shadow-card),
-      0 28px 56px rgb(0 0 0 / 0.18);
+      0 4px 10px rgb(0 0 0 / 0.12),
+      0 30px 60px rgb(0 0 0 / 0.3);
     transition-duration: 0.35s;
   }
 }
@@ -78,8 +82,8 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-window);
   box-shadow:
-    var(--shadow-card),
-    0 12px 32px rgb(0 0 0 / 0.08);
+    0 2px 4px rgb(0 0 0 / 0.08),
+    0 14px 34px rgb(0 0 0 / 0.18);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -197,22 +201,20 @@
   opacity: 1;
 }
 
-/* ---------- Phones: no fan, cards stacked in a column ---------- */
+/* ---------- Phones: one straight column ---------- */
 
-@media (max-width: 719px) {
-  .fan__list {
-    display: grid;
-    justify-items: center;
-    gap: 16px;
-    width: auto;
-    height: auto;
+@media (max-width: 759px) {
+  .fan {
     padding: 32px var(--gutter);
   }
 
-  .fan__item {
-    position: static;
-    width: 100%;
-    max-width: 420px;
-    transform: none;
+  .fan__list {
+    grid-template-columns: minmax(0, 420px);
+    gap: 16px;
+  }
+
+  .fan__item:nth-child(n) {
+    --x: 0px;
+    --y: 0px;
   }
 }
