@@ -19,16 +19,18 @@ export const PROJECTS = [
     title: 'Hardware Management System',
     images: [
       '/projects/hardware-dashboard.webp',
-      '/projects/hardware-purchasing.webp',
-      '/projects/hardware-login.webp',
+      '/projects/hardware-pos.webp',
+      '/projects/hardware-invoices.webp',
+      '/projects/hardware-stock.webp',
+      '/projects/hardware-landing.webp',
     ],
     description:
-      'A Hardware Management System for an SME. It has a functional POS, Invoice, Inventory, Permissions and Auth, and Dashboard.',
+      'A point of sale and inventory system for a multi-branch hardware store, with supplier purchasing and an audit log. Staff see only their own branch, and checkout deducts stock in a single transaction. The public demo runs on sample data that resets every hour.',
     github: 'https://github.com/robroi-neo/Hardware-Management-System',
     live: 'https://hardware-management-system-cuy9.onrender.com/',
     // Render's free tier sleeps when idle, so the first visit can take a while.
     liveNote: 'Hosted on a free server, so the first load can take up to a minute.',
-    tags: ['Laravel'],
+    tags: ['Laravel', 'Tailwind CSS', 'Docker'],
     theme: 'light',
   },
   {
