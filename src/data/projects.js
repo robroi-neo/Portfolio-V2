@@ -58,12 +58,19 @@ export const PROJECTS = [
     theme: 'light',
   },
   {
-    id: 'snake-dqn',
-    title: 'Reinforcement Learning (DQN & Dual DQN) using Snake.',
-    images: [],
-    description: 'Very cool snake game playing on its own.',
-    github: 'https://github.com/robroi-neo/snake-deep-q-network',
-    tags: ['Python', 'Reinforcement Learning'],
+    id: 'tally',
+    title: 'Tally',
+    images: [
+      '/projects/tally-focus.webp',
+      '/projects/tally-goals.webp',
+      '/projects/tally-profile.webp',
+      '/projects/tally-notes.webp',
+    ],
+    description:
+      'A focus tracker built around weekly goals instead of streaks. Set a target, like 10 applications or 10 hours a week, and log it with one tap or Pomodoro blocks. It also has a Sunday review, XP and a profile, and sticky notes over every page. The timer and goals work without an account.',
+    github: 'https://github.com/robroi-neo/pomodoro-app',
+    live: 'https://tally.robroi.dev/focus',
+    tags: ['React', 'TypeScript', 'Supabase'],
     theme: 'dark',
   },
 ]

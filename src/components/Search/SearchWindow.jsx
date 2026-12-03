@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { SEARCH_SUGGESTIONS } from '../../data/search.js'
+import { SEARCH_REDIRECTS, SEARCH_SUGGESTIONS } from '../../data/search.js'
 import { SECTIONS } from '../../data/sections.js'
 import { ENGINE_LABEL } from '../../search/client.js'
 import { playKeyClick } from '../../lib/keyClick.js'
@@ -160,6 +160,17 @@ export default function SearchWindow() {
     requestClose()
   }
 
+  // "/tally" and "/focus" skip the search and go straight to the site.
+  function handleChange(event) {
+    const value = event.target.value
+    const redirect = SEARCH_REDIRECTS[value.trim().toLowerCase()]
+    if (redirect) {
+      window.location.assign(redirect)
+      return
+    }
+    setQuery(value)
+  }
+
   function handleKeyDown(event) {
     if (!items.length) return
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -232,7 +243,7 @@ export default function SearchWindow() {
             spellCheck="false"
             enterKeyHint="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={handleChange}
             onKeyDown={handleKeyDown}
           />
           <kbd className="search-window__esc" aria-hidden="true">
