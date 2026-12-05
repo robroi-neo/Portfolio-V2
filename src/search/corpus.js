@@ -106,8 +106,8 @@ export function buildSearchCorpus() {
       type: 'profile',
       title: PROFILE.name,
       crumb: 'About',
-      text: `${PROFILE.role}. Software developer in Davao, Philippines who puts machine learning to work on the web.`,
-      keywords: ['about', 'remote', 'hire', 'available'],
+      text: `${PROFILE.role}. Product engineer in Davao, Philippines who takes products from idea to launch: UI/UX design, business logic, full-stack code and deployment.`,
+      keywords: ['about', 'remote', 'hire', 'available', 'product engineer', 'full-stack', 'end to end'],
       target: { kind: 'anchor', id: 'home' },
     },
   )

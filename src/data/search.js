@@ -3,8 +3,9 @@
 // Shown when the search box is empty. Clicking one runs it.
 // Write them the way a recruiter would actually ask.
 export const SEARCH_SUGGESTIONS = [
+  'Something built end to end',
   'Projects with a database',
-  'Anything with machine learning?',
+  'Anything with AI?',
   'Laravel work',
   'Something fun',
 ]

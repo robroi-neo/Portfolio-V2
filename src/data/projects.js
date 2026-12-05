@@ -34,6 +34,31 @@ export const PROJECTS = [
     theme: 'light',
   },
   {
+    id: 'tally',
+    title: 'Tally',
+    images: [
+      '/projects/tally-profile.webp',
+      '/projects/tally-goals.webp',
+      '/projects/tally-notes.webp',
+    ],
+    description:
+      'A focus tracker built around weekly goals instead of streaks. Set a target, like 10 applications or 10 hours a week, and log it with one tap or Pomodoro blocks. It also has a Sunday review, XP and a profile, and sticky notes over every page. The timer and goals work without an account.',
+    github: 'https://github.com/robroi-neo/pomodoro-app',
+    live: 'https://tally.robroi.dev/focus',
+    tags: ['React', 'TypeScript', 'Supabase'],
+    theme: 'dark',
+  },
+  {
+    id: 'terraria-wiki-chatbot',
+    title: 'Terraria Wiki Bot ',
+    images: [],
+    description:
+      'An assistant that answers Terraria questions from the game\'s wiki. A LangGraph pipeline routes and rewrites each question, grades the wiki passages it retrieves from ChromaDB, and searches again when none are relevant. Runs on Llama 3 and is deployed on Streamlit.',
+    github: 'https://github.com/robroi-neo/terraria-wiki-chatbot',
+    tags: ['Python', 'LangGraph', 'ChromaDB'],
+    theme: 'light',
+  },
+  {
     id: 'pixel-pal',
     title: 'Pixel Pal',
     images: [
@@ -45,34 +70,9 @@ export const PROJECTS = [
     ],
     device: 'phone',
     description:
-      'A multiplayer guessing game using Pixel art. Can be played up to 8 people.',
+      'A multiplayer pixel-art drawing and guessing game for 2 to 8 players, with invite-code rooms and rounds that advance on their own. Firestore transactions and security rules replace a custom backend, so it runs on Firebase\'s free plan with no server code.',
     github: 'https://github.com/robroi-neo/pixel-pal',
     tags: ['Flutter', 'Firebase'],
-    theme: 'dark',
-  },
-  {
-    id: 'terraria-wiki-chatbot',
-    title: 'Terraria Wiki Bot ',
-    images: [],
-    description: 'A terraria wiki bot using LLM models with RAG capabilities. Deployed in Streamlit.',
-    github: 'https://github.com/robroi-neo/terraria-wiki-chatbot',
-    tags: ['Ollama', 'Python', 'Streamlit'],
-    theme: 'light',
-  },
-  {
-    id: 'tally',
-    title: 'Tally',
-    images: [
-      '/projects/tally-focus.webp',
-      '/projects/tally-goals.webp',
-      '/projects/tally-profile.webp',
-      '/projects/tally-notes.webp',
-    ],
-    description:
-      'A focus tracker built around weekly goals instead of streaks. Set a target, like 10 applications or 10 hours a week, and log it with one tap or Pomodoro blocks. It also has a Sunday review, XP and a profile, and sticky notes over every page. The timer and goals work without an account.',
-    github: 'https://github.com/robroi-neo/pomodoro-app',
-    live: 'https://tally.robroi.dev/focus',
-    tags: ['React', 'TypeScript', 'Supabase'],
     theme: 'dark',
   },
 ]

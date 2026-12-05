@@ -7,9 +7,9 @@ export const PROFILE = {
   // Leave empty (or if the file fails to load) and the initials are shown instead.
   photo: '/profile/Profile.jpg',
   firstName: 'Rob',
-  role: 'Software Engineer · open to remote roles',
+  role: 'Product Engineer · open to remote roles',
   email: 'robroineo2@gmail.com',
   // Emoji blasted across the screen when the highlighted word in the intro is
   // clicked. One emoji ('🤖') or a list to mix (['🤖', '✨', '🧠']).
-  confetti: '🤖',
+  confetti: '🚀',
 }

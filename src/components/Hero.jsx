@@ -14,7 +14,7 @@ export default function Hero() {
 
   // Easter egg: the highlighted word fires emoji confetti up from the bottom of the screen.
   function burst() {
-    emojiConfetti({ emoji: PROFILE.confetti || '🤖' })
+    emojiConfetti({ emoji: PROFILE.confetti || '🚀' })
   }
   const showPhoto = Boolean(PROFILE.photo) && !photoFailed
 
@@ -44,13 +44,13 @@ export default function Hero() {
       </div>
 
       <p className="hero__bio">
-        Hey, I'm {PROFILE.firstName}, a software developer in Davao, Philippines who
-        likes putting{' '}
+        Hey, I'm {PROFILE.firstName}, a product engineer in Davao, Philippines. I take products
+        from{' '}
         <button type="button" className="highlight highlight--button" onClick={burst}>
-          machine learning
+          idea to launch
         </button>{' '}
-        to work on the
-        web. I wire models into real products, and make small games on the side.
+        and handle every part: the UI/UX, the business logic, the code and the deploy. I add LLM
+        features where they help, and make small games on the side.
       </p>
 
       <div className="hero__actions">
