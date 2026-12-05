@@ -1,0 +1,6 @@
+# Cloudflare response headers (copied to dist/ by Vite).
+# Keep the résumé PDF out of search results: it has my phone number.
+# Don't also block /resume/ in robots.txt, or Google can't fetch the PDF
+# to see this header and the old result stays.
+/resume/*
+  X-Robots-Tag: noindex, nofollow, noarchive
