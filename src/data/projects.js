@@ -56,7 +56,7 @@ export const PROJECTS = [
       'An assistant that answers Terraria questions from the game\'s wiki. A LangGraph pipeline routes and rewrites each question, grades the wiki passages it retrieves from ChromaDB, and searches again when none are relevant. Runs on Llama 3 and is deployed on Streamlit.',
     github: 'https://github.com/robroi-neo/terraria-wiki-chatbot',
     tags: ['Python', 'LangGraph', 'ChromaDB'],
-    theme: 'light',
+    theme: 'dark',
   },
   {
     id: 'pixel-pal',
@@ -73,6 +73,6 @@ export const PROJECTS = [
       'A multiplayer pixel-art drawing and guessing game for 2 to 8 players, with invite-code rooms and rounds that advance on their own. Firestore transactions and security rules replace a custom backend, so it runs on Firebase\'s free plan with no server code.',
     github: 'https://github.com/robroi-neo/pixel-pal',
     tags: ['Flutter', 'Firebase'],
-    theme: 'dark',
+    theme: 'light',
   },
 ]
